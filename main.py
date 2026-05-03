@@ -1,24 +1,25 @@
+import time
 print('----- Sistema de analise financeira -----')
 
-def inserir_dados():
-    global valor, data, categoria
-    lista_gastos = {"valor": [], "data": [], "categoria": []}
+def transacoes():
+    transacoes = []
     while True:
-        valor = input('Digite o valor gasto: ')
-        if valor not in '':
-            lista_gastos['valor'].append(float(valor))
         data = input('Digite a data: ')
-        if data not in '':
-            lista_gastos['data'].append(data)
+        descricao = input('Descrição: ')
+        valor = float(input('Digite o valor gasto: '))
         categoria = input('Digite a categoria: ')
-        if categoria not in '':
-            lista_gastos['categoria'].append(categoria)
-        continuar = input('Deseja inserir mais dados? (s/n): ')
-        if continuar.lower() != 's':
-            break
-    return lista_gastos
+        pagamento = input('Digite o tipo de pagamento: ')
+        transacoes.append({'valor': valor, 'data': data, 'categoria': categoria, 'descricao': descricao, 'pagamento': pagamento})
 
-lista = inserir_dados()
+        if input('Deseja inserir mais dados? (s/n): ').lower() != 's':
+            break
+    return transacoes
+
+lista = transacoes()
 print('----- Análise financeira concluída -----')
 print('aqui estão os dados inseridos: ')
+for transacao in lista:
+    print(transacao["valor"])
+    time.sleep(1)
+
 print(lista)
